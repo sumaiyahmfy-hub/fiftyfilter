@@ -17,10 +17,19 @@ page_start('Events'); ?>
 <?php foreach (rows("SELECT * FROM EVENT WHERE LOWER(EVENTNAME) LIKE '%' || LOWER(:s) || '%' OR :s IS NULL ORDER BY EVENTNAME", ['s' => $s]) as $r)
     echo '<tr><td>' . h($r['EVENTNAME']) . '<td>' . h($r['EVENTDESC']) . '<td>' . number_format((float)$r['EVENTPRICE'], 2) . "<td><a href=\"?edit={$r['EVENTID']}\">Edit</a>"; ?>
 </table></section>
+
+</div>
 <?php if (isset($_GET['edit'])) { $id = (int)$_GET['edit']; $e = row('SELECT * FROM EVENT WHERE EVENTID = :id', ['id' => $id]) ?? []; ?>
+<style>
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;z-index:9999;display:flex;padding:20px;overflow-y:auto;background:rgba(0,0,0,.65)}
+.modal form{width:100%;max-width:440px;margin:auto;height:max-content}
+</style>
+<div class="modal">
 <form method="post" class="panel"><h2><?= $id ? 'Edit' : 'Add' ?> event</h2><?= token() ?><input type="hidden" name="id" value="<?= $id ?>">
 <?php field('Name', 'name', $e['EVENTNAME'] ?? ''); field('Price (RM)', 'price', $e['EVENTPRICE'] ?? '', 'number', 'min="0" step="0.01" required');
 field('Description', 'description', $e['EVENTDESC'] ?? '', 'text', 'maxlength="500"'); ?>
-<button>Save changes</button><?php if ($id) echo '<button name="delete" class="danger" formnovalidate>Delete</button>'; ?></form>
-<?php } ?></div>
+<button>Save changes</button><?php if ($id) echo '<button name="delete" class="danger" formnovalidate>Delete</button>'; ?>
+<a class="btn ghost" href="events.php">Cancel</a></form>
+</div>
+<?php } ?>
 <?php page_end();

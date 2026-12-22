@@ -6,7 +6,7 @@ const DB_CONN = 'localhost/FREEPDB1';   // use localhost/XE for 11g
 
 function db() {
     static $c;
-    if (!$c) $c = oci_connect(DB_USER, DB_PASS, DB_CONN, 'AL32UTF8') ?: exit('Cannot connect to Oracle. Check config/db.php');
+    if (!$c) $c = oci_pconnect(DB_USER, DB_PASS, DB_CONN, 'AL32UTF8') ?: exit('Cannot connect to Oracle. Check config/db.php');
     return $c;
 }
 // Binds are :named. Pass $commit = false inside a transaction.

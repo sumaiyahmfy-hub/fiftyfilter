@@ -29,12 +29,21 @@ page_start('Photographers'); ?>
 <?php foreach (rows("$base WHERE LOWER(u.USERNAME) LIKE '%' || LOWER(:s) || '%' OR :s IS NULL ORDER BY u.USERNAME", ['s' => $s]) as $r)
     echo '<tr><td>' . h($r['USERNAME']) . '<td>' . h($r['SPECIALITY']) . '<td>' . h($r['YEARSOFEXPERIENCE']) . '<td>' . h($r['USERPHONE']) . "<td><a href=\"?edit={$r['USERID']}\">Edit</a>"; ?>
 </table></section>
+
+</div>
 <?php if (isset($_GET['edit'])) { $id = (int)$_GET['edit']; $e = row("$base WHERE u.USERID = :id", ['id' => $id]) ?? []; ?>
+<style>
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;z-index:9999;display:flex;padding:20px;overflow-y:auto;background:rgba(0,0,0,.65)}
+.modal form{width:100%;max-width:440px;margin:auto;height:max-content}
+</style>
+<div class="modal">
 <form method="post" class="panel"><h2><?= $id ? 'Edit' : 'Add' ?> photographer</h2><?= token() ?><input type="hidden" name="id" value="<?= $id ?>">
 <?php field('Name', 'name', $e['USERNAME'] ?? ''); field('IC / passport', 'ic', $e['USERIC'] ?? '');
 field('Email', 'email', $e['USEREMAIL'] ?? '', 'email'); field('Phone', 'phone', $e['USERPHONE'] ?? '');
 if (!$id) field('Password', 'password', '', 'password', 'minlength="8" required');
 field('Speciality', 'speciality', $e['SPECIALITY'] ?? ''); field('Years of experience', 'years', $e['YEARSOFEXPERIENCE'] ?? '', 'number', 'min="0" required'); ?>
-<button>Save changes</button><?php if ($id) echo '<button name="delete" class="danger" formnovalidate>Delete</button>'; ?></form>
-<?php } ?></div>
+<button>Save changes</button><?php if ($id) echo '<button name="delete" class="danger" formnovalidate>Delete</button>'; ?>
+<a class="btn ghost" href="photographers.php">Cancel</a></form>
+</div>
+<?php } ?>
 <?php page_end();

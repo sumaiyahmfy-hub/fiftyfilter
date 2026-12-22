@@ -26,16 +26,25 @@ page_start('Equipment report'); ?>
 <?php foreach (rows("SELECT * FROM EQUIPMENT $where ORDER BY EQUIPMENTNAME", $b) as $r)
     echo '<tr><td>' . h($r['EQUIPMENTNAME']) . '<td>' . h($r['EQUIPMENTTYPE']) . '<td>' . badge($r['EQUIPMENTSTATUS']) . '<td>' . h($r['EQUIPMENTQTY']) . '<td>' . number_format((float)$r['RENTALPRICE'], 2) . "<td><a href=\"?edit={$r['EQUIPMENTID']}\">Edit</a>"; ?>
 </table></section>
+</div>
 <?php if (isset($_GET['edit'])) { $id = (int)$_GET['edit'];
 $e = row('SELECT * FROM EQUIPMENT WHERE EQUIPMENTID = :id', ['id' => $id]) ?? [];
 $parents = array_column(rows('SELECT EQUIPMENTID, EQUIPMENTNAME FROM EQUIPMENT WHERE EQUIPMENTID <> :id', ['id' => $id]), 'EQUIPMENTNAME', 'EQUIPMENTID'); ?>
-<form method="post" class="panel"><h2><?= $id ? 'Edit' : 'Add' ?> equipment</h2><?= token() ?><input type="hidden" name="id" value="<?= $id ?>">
-<?php field('Name', 'name', $e['EQUIPMENTNAME'] ?? '');
-echo '<label>Type'; select('type', $types, $e['EQUIPMENTTYPE'] ?? ''); echo '</label><label>Status'; select('status', $statuses, $e['EQUIPMENTSTATUS'] ?? ''); echo '</label>';
-field('Description', 'description', $e['EQUIPMENTDESC'] ?? '', 'text', 'maxlength="500"');
-field('Quantity', 'qty', $e['EQUIPMENTQTY'] ?? '', 'number', 'min="0" required');
-field('Rental price per day (RM)', 'price', $e['RENTALPRICE'] ?? '', 'number', 'min="0" step="0.01" required');
-echo '<label>Part of'; select('parent', $parents, $e['PARENTEQUIPMENTID'] ?? '', 'None'); echo '</label>'; ?>
-<button>Save changes</button><?php if ($id) echo '<button name="delete" class="danger" formnovalidate>Delete</button>'; ?></form>
-<?php } ?></div>
+    <style>
+    .modal{position:fixed;top:0;left:0;width:100%;height:100%;z-index:9999;display:flex;padding:20px;overflow-y:auto;background:rgba(0,0,0,.65)}
+    .modal form{width:100%;max-width:440px;margin:auto;height:max-content}
+    </style>
+    <div class="modal">
+        <form method="post" class="panel"><h2><?= $id ? 'Edit' : 'Add' ?> equipment</h2><?= token() ?><input type="hidden" name="id" value="<?= $id ?>">
+        <?php field('Name', 'name', $e['EQUIPMENTNAME'] ?? '');
+        echo '<label>Type'; select('type', $types, $e['EQUIPMENTTYPE'] ?? ''); echo '</label><label>Status'; select('status', $statuses, $e['EQUIPMENTSTATUS'] ?? ''); echo '</label>';
+        field('Description', 'description', $e['EQUIPMENTDESC'] ?? '', 'text', 'maxlength="500"');
+        field('Quantity', 'qty', $e['EQUIPMENTQTY'] ?? '', 'number', 'min="0" required');
+        field('Rental price per day (RM)', 'price', $e['RENTALPRICE'] ?? '', 'number', 'min="0" step="0.01" required');
+        echo '<label>Part of'; select('parent', $parents, $e['PARENTEQUIPMENTID'] ?? '', 'None'); echo '</label>'; ?>
+        <button>Save changes</button><?php if ($id) echo '<button name="delete" class="danger" formnovalidate>Delete</button>'; ?>
+        <a class="btn ghost" href="equipment.php">Cancel</a></form>
+    </div>
+<?php } ?>
+
 <?php page_end();
