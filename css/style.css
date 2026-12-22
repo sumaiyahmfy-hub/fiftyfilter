@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap');
+:root{--ink:#14231f;--soft:#eef4f2;--line:#dfe8e5;--accent:#0f6b5c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;display:flex;min-height:100vh;font:16px/1.6 Outfit,"Segoe UI",sans-serif;color:var(--ink);background:var(--soft)}
+h1{margin:0 0 16px;font-size:30px;line-height:1.15} h2{margin:0 0 14px;font-size:20px} h3{margin:10px 0 4px;font-size:17px} a{color:var(--accent)}
+button,.btn{font:600 15px Outfit,sans-serif;display:inline-block;padding:10px 22px;border:2px solid var(--accent);border-radius:99px;background:var(--accent);color:#fff;text-decoration:none;cursor:pointer;margin:4px 4px 0 0}
+.ghost{background:none;color:var(--accent)} .danger{background:#a83232;border-color:#a83232}
+.brand{font-size:24px;font-weight:700;color:var(--ink);text-decoration:none}
+input,select{font:inherit;padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+label{display:block;margin-bottom:10px}
+label input,label select,.panel>form select{display:block;width:100%}
+
+/* admin pages */
+aside{width:220px;flex:none;background:#fff;padding:24px 14px;display:flex;flex-direction:column;gap:24px}
+nav a,.logout{display:block;padding:9px 18px;border-radius:99px;color:var(--ink);text-decoration:none}
+nav a.on,nav a:hover{background:var(--accent);color:#fff} .logout{margin-top:auto}
+main{flex:1;padding:24px 32px;min-width:0} .hi{text-align:right;margin:0}
+.panel{background:#fff;border-radius:22px;padding:22px;overflow-x:auto;box-shadow:0 12px 30px #0f3b3212}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:18px} .stats b{display:block;font-size:36px;color:var(--accent)}
+.split{display:flex;gap:18px;align-items:flex-start} .split>:first-child{flex:1;min-width:0} .split>:nth-child(2){width:300px}
+table{width:100%;border-collapse:collapse;margin-bottom:12px} th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+.badge{padding:3px 12px;border-radius:99px;background:var(--soft);font-size:13px} .good{background:#d8f0df} .bad{background:#f8dcdc}
+.flash{background:#fff4ce;padding:10px 16px;border-radius:12px}
+
+/* login */
+.login{align-items:center;justify-content:center;gap:56px;padding:20px;background:#fff} .login form{width:360px} .cover{width:320px}
+.lens{aspect-ratio:1;margin:16px 0;border-radius:50%;background:radial-gradient(circle,#8fd0c2 0 12%,#14231f 13% 40%,#2f5a50 41% 55%,#14231f 56%)}
+
+/* landing */
+.home{display:block;background:#fff}
+.top,.hero,.wrap{max-width:1100px;margin:auto;padding:24px}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.top div a{margin-left:22px;text-decoration:none} .top div a:not(.btn){color:var(--ink)}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;padding-block:56px}
+.hero h1{font-size:clamp(36px,5vw,58px)}
+.pic{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:22px}
+.empty{display:grid;place-items:center;background:var(--soft);color:#6b827b}
+.wrap{padding-block:56px} .wrap>h2{font-size:32px}
+.chips a{display:inline-block;padding:5px 18px;margin:0 6px 6px 0;border-radius:99px;background:var(--soft);text-decoration:none}
+.chips a.on{background:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px} .card p{margin:4px 0}
+.band{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:0;list-style-position:inside} .steps li{border-top:3px solid var(--accent);padding-top:14px}
+footer{background:var(--ink);color:#fff;text-align:center;padding:28px}
+
+@media(max-width:800px){body,.split{flex-direction:column;align-items:stretch}aside{width:auto}.split>:nth-child(2){width:auto}.stats,.hero,.steps{grid-template-columns:1fr}.cover{display:none}}
+@media print{aside,.split>:first-child,.filters,button,form{display:none}}
