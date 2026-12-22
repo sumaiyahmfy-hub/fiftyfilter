@@ -1,0 +1,10 @@
+.auth{background:#fff}
+.art{flex:1.2;display:flex;flex-direction:column;justify-content:space-between;padding:36px 48px;color:#fff;
+ background:linear-gradient(#0000 30%,#06110ee6),url(../images/login.jpg) center/cover,linear-gradient(135deg,#06110e,#0f6b5c)}
+.art a{color:#fff;text-decoration:none} .row{display:flex;justify-content:space-between;align-items:center}
+.art h2{font-size:clamp(28px,3.4vw,44px);line-height:1.15;max-width:14em}
+.side{flex:1;align-self:center;max-width:520px;margin:0 auto;padding:40px 48px}
+.side form>button{width:100%;margin:12px 0 0;background:var(--ink);border-color:var(--ink);padding:13px}
+.show{font-size:14px} label.show input{display:inline;width:auto}
+.switch{text-align:center}
+@media(max-width:800px){.art{flex:none;min-height:220px;padding:24px}.side{padding:28px 20px;width:100%}}

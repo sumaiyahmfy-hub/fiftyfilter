@@ -16,7 +16,7 @@ $pick = $_GET['type'] ?? '';
 <title>FiftyFilter | Photography sessions and gear rental</title><link rel="stylesheet" href="css/style.css"></head>
 <body class="home">
 <header class="top"><a class="brand" href="index.php">FiftyFilter</a>
-<div><a href="#gear">Equipment</a><a href="#sessions">Sessions</a><a href="#how">How it works</a><a class="btn" href="login.php">Admin log in</a></div></header>
+<div><a href="#gear">Equipment</a><a href="#sessions">Sessions</a><a href="#how">How it works</a><a class="btn" href="login.php">Log in</a></div></header>
 
 <section class="hero"><div><h1>Borrow the gear.<br>Book the shooter.</h1>
 <p>Rent cameras, lenses and lights by the day, or book a photographer for your event.</p>
