@@ -8,3 +8,39 @@
 .show{font-size:14px} label.show input{display:inline;width:auto}
 .switch{text-align:center}
 @media(max-width:800px){.art{flex:none;min-height:220px;padding:24px}.side{padding:28px 20px;width:100%}}
+
+/* CHARCOAL + AMBER LOGIN */
+body.auth { background: #f4f4f2; color: #1c1f22; }
+
+/* Dark panel */
+.auth .art { background: #1c1f22; color: #fff; }
+.auth .art a, .auth .art .brand, .auth .art h2 { color: #fff; }
+.auth .art p { color: #c9cbcd; }
+.auth .art .row a:not(.brand) { color: #f2a900; }
+
+/* Form side */
+.auth .side { background: #f4f4f2; }
+.auth .side h1 { color: #1c1f22; }
+.auth .side a { color: #8a5a00; }
+
+/* Inputs and button */
+.auth input:focus { border-color: #f2a900; outline: 2px solid #f2a900; }
+.auth input[type="checkbox"] { accent-color: #f2a900; }
+.auth button { background: #f2a900; border-color: #f2a900; color: #1c1f22; }
+.auth button:hover { background: #d99800; border-color: #d99800; }
+
+/* Login button */
+body.auth .side form button {
+    display: block;
+    width: 100%;
+    background: #f2a900 !important;
+    border: 2px solid #f2a900 !important;
+    color: #1c1f22 !important;
+    opacity: 1;
+    visibility: visible;
+}
+
+body.auth .side form button:hover {
+    background: #d99800 !important;
+    border-color: #d99800 !important;
+}

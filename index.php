@@ -21,7 +21,8 @@ $pick = $_GET['type'] ?? '';
 <section class="hero"><div><h1>Borrow the gear.<br>Book the shooter.</h1>
 <p>Rent cameras, lenses and lights by the day, or book a photographer for your event.</p>
 <a class="btn" href="#gear">See equipment</a> <a class="btn ghost" href="#sessions">See sessions</a></div>
-<?php photo('hero.png', 'Camera equipment'); ?></section>
+<!-- <?php photo('cameraImage.jpg', 'Camera equipment'); ?> -->
+</section>
 
 <section id="gear" class="wrap"><h2>Equipment for rent</h2>
 <p class="chips"><a href="index.php#gear"<?= $pick === '' ? ' class="on"' : '' ?>>All</a>
